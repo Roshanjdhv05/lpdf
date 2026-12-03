@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 144" width="128" height="144">
+  <!-- White document sheet with folded top-right corner -->
+  <path d="M16 4 H86 L112 30 V136 A4 4 0 0 1 108 140 H16 A4 4 0 0 1 12 136 V8 A4 4 0 0 1 16 4 Z" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
+  <!-- Folded corner -->
+  <path d="M86 4 V26 A4 4 0 0 0 90 30 H112 Z" fill="#E5E7EB"/>
+  <path d="M86 4 L112 30 H90 A4 4 0 0 1 86 26 Z" fill="#F3F4F6"/>
+  <!-- Document text lines -->
+  <rect x="24" y="22" width="48" height="3" rx="1.5" fill="#D1D5DB"/>
+  <rect x="24" y="34" width="76" height="3" rx="1.5" fill="#D1D5DB"/>
+  <rect x="24" y="46" width="76" height="3" rx="1.5" fill="#D1D5DB"/>
+  <rect x="24" y="114" width="76" height="3" rx="1.5" fill="#D1D5DB"/>
+  <rect x="24" y="124" width="54" height="3" rx="1.5" fill="#D1D5DB"/>
+  <!-- Purple LPDF banner across middle -->
+  <rect x="4" y="60" width="120" height="42" rx="4" fill="#6D28D9"/>
+  <text x="64" y="89" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="25" letter-spacing="1.5" fill="#FFFFFF">LPDF</text>
+</svg>
