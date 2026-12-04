@@ -13,12 +13,11 @@ export default function SignupPage() {
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
 
-  const supabase = createClient()
-
   async function handleSignup(e: React.FormEvent) {
     e.preventDefault()
     if (password.length < 8) return toast.error('Password must be at least 8 characters')
     setLoading(true)
+    const supabase = createClient()
     const { error } = await supabase.auth.signUp({
       email,
       password,
