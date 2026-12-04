@@ -16,7 +16,7 @@ import Footer from '@/components/landing/Footer'
 export default function LandingPage() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#FAF9FF] text-[#171329] selection:bg-[#EDE9FE] selection:text-[#4C1D95]">
+      <div className="min-h-screen overflow-x-hidden bg-[#FAF9FF] text-[#171329] selection:bg-[#EDE9FE] selection:text-[#4C1D95]">
         <Navbar />
         <main>
           <Hero />

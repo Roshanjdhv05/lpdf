@@ -79,7 +79,13 @@ function LivePDFIcon({ size = 28 }: { size?: number }) {
   )
 }
 
-export default function DashboardSidebar({ user }: { user: User }) {
+export default function DashboardSidebar({
+  user,
+  onNavigate,
+}: {
+  user: User
+  onNavigate?: () => void
+}) {
   const pathname = usePathname()
   const router = useRouter()
   const supabase = createClient()
@@ -150,7 +156,11 @@ export default function DashboardSidebar({ user }: { user: User }) {
         {navItems.map(item => {
           const isActive = item.exact ? pathname === item.href : pathname.startsWith(item.href)
           return (
-            <Link key={item.href} href={item.href} style={{
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={onNavigate}
+              style={{
               display: 'flex', alignItems: 'center', gap: 10,
               padding: '10px 12px', borderRadius: 10, textDecoration: 'none',
               fontSize: 14, fontWeight: isActive ? 600 : 400,

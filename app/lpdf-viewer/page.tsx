@@ -74,6 +74,7 @@ const PENCIL_COLORS = [
 ]
 
 const ZOOM_PRESETS: Array<{ label: string; value: ZoomOption }> = [
+  { label: '35%', value: 0.35 },
   { label: '50%', value: 0.5 },
   { label: '75%', value: 0.75 },
   { label: '100%', value: 1 },
@@ -691,10 +692,11 @@ export default function LpdfViewerPage() {
   const canvasContainerRef = useRef<HTMLDivElement>(null)
   const searchInputRef = useRef<HTMLInputElement>(null)
 
-  // Collapse thumbnail sidebar on mobile by default
+  // Collapse thumbnail sidebar & auto-fit zoomed-out view on mobile by default
   useEffect(() => {
     if (window.innerWidth < 768) {
       setSidebarOpen(false)
+      setZoomOption('fit-width')
     }
   }, [])
 
@@ -711,18 +713,18 @@ export default function LpdfViewerPage() {
     }
     const el = canvasContainerRef.current
     if (!el) return
-    const padding = 48
-    const availW = Math.max(240, el.clientWidth - padding)
-    const availH = Math.max(240, el.clientHeight - padding)
+    const padding = el.clientWidth < 640 ? 20 : 48
+    const availW = Math.max(200, el.clientWidth - padding)
+    const availH = Math.max(200, el.clientHeight - padding)
 
     if (zoomOption === 'fit-width') {
       const targetW = viewMode === 'two' ? (availW - 24) / 2 : availW
-      setComputedScale(Math.max(0.25, Math.min(3, targetW / basePageSize.width)))
+      setComputedScale(Math.max(0.2, Math.min(3, targetW / basePageSize.width)))
     } else if (zoomOption === 'fit-page') {
       const targetW = viewMode === 'two' ? (availW - 24) / 2 : availW
       const scaleW = targetW / basePageSize.width
       const scaleH = availH / basePageSize.height
-      setComputedScale(Math.max(0.25, Math.min(3, Math.min(scaleW, scaleH))))
+      setComputedScale(Math.max(0.2, Math.min(3, Math.min(scaleW, scaleH))))
     }
   }, [zoomOption, viewMode, basePageSize.width, basePageSize.height])
 
@@ -1145,7 +1147,7 @@ export default function LpdfViewerPage() {
   }
 
   const zoomStep = (delta: number) => {
-    const next = Math.max(0.5, Math.min(2.5, Math.round((computedScale + delta) * 100) / 100))
+    const next = Math.max(0.25, Math.min(2.5, Math.round((computedScale + delta) * 100) / 100))
     setZoomOption(next)
   }
 
@@ -1302,32 +1304,32 @@ export default function LpdfViewerPage() {
      ───────────────────────────────────────────────────────────── */
   return (
     <div className="h-screen w-screen overflow-hidden flex flex-col bg-[#FAF9FF] text-[#171329] select-none">
-      {/* ── Fixed Top Toolbar (56px) ── */}
-      <header className="h-14 shrink-0 px-3 sm:px-5 flex items-center justify-between gap-2 bg-white/95 backdrop-blur-md border-b border-[#6D28D9]/10 shadow-xs z-30">
+      {/* ── Fixed Top Toolbar (compact on mobile, 56px on desktop) ── */}
+      <header className="h-11 sm:h-14 shrink-0 px-1.5 sm:px-5 flex items-center justify-between gap-1 sm:gap-2 bg-white/95 backdrop-blur-md border-b border-[#6D28D9]/10 shadow-xs z-30">
         {/* Left group */}
-        <div className="flex items-center gap-2.5 min-w-0">
+        <div className="flex items-center gap-1 sm:gap-2.5 min-w-0 shrink-0">
           <button
             type="button"
             onClick={() => setSidebarOpen((s) => !s)}
             title="Toggle page thumbnails"
-            className={`p-2 rounded-xl transition-all ${
+            className={`p-1.5 sm:p-2 rounded-lg sm:rounded-xl transition-all ${
               sidebarOpen
                 ? 'bg-[#6D28D9] text-white shadow-sm shadow-[#6D28D9]/25'
                 : 'text-[#4B455C] hover:bg-[#EDE9FE]/70 hover:text-[#6D28D9]'
             }`}
           >
-            <Menu className="w-4 h-4" />
+            <Menu className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
 
           <Link href="/" title="LivePDF Home" className="hidden sm:flex items-center">
             <LivePdfBrandMark size={28} />
           </Link>
 
-          <div className="flex items-center gap-2 min-w-0 bg-[#FAF9FF] border border-[#6D28D9]/10 rounded-xl px-2.5 py-1">
+          <div className="hidden sm:flex items-center gap-2 min-w-0 bg-[#FAF9FF] border border-[#6D28D9]/10 rounded-xl px-2.5 py-1">
             <span className="text-xs sm:text-sm font-semibold text-[#171329] truncate max-w-[110px] sm:max-w-[210px]">
               {fileName}
             </span>
-            <span className="hidden sm:inline-flex px-1.5 py-0.5 rounded-md bg-[#EDE9FE] text-[#4C1D95] text-[10px] font-bold uppercase">
+            <span className="inline-flex px-1.5 py-0.5 rounded-md bg-[#EDE9FE] text-[#4C1D95] text-[10px] font-bold uppercase">
               {fileMode === 'lpdf' ? '.LPDF' : 'PDF'}
             </span>
           </div>
@@ -1336,10 +1338,10 @@ export default function LpdfViewerPage() {
             type="button"
             onClick={() => fileInputRef.current?.click()}
             title="Open another file"
-            className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium text-[#4B455C] hover:text-[#6D28D9] hover:bg-[#EDE9FE]/60 transition-colors"
+            className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg sm:rounded-xl text-xs font-medium text-[#4B455C] hover:text-[#6D28D9] hover:bg-[#EDE9FE]/60 transition-colors inline-flex items-center gap-1.5"
           >
             <FolderOpen className="w-3.5 h-3.5" />
-            <span>Open</span>
+            <span className="hidden md:inline">Open</span>
           </button>
           <input
             ref={fileInputRef}
@@ -1355,7 +1357,7 @@ export default function LpdfViewerPage() {
         </div>
 
         {/* Center group — Page Navigation */}
-        <div className="flex items-center gap-1 bg-gray-100 border border-gray-200 rounded-lg px-1.5 py-0.5">
+        <div className="flex items-center gap-0.5 sm:gap-1 bg-gray-100 border border-gray-200 rounded-lg px-1 sm:px-1.5 py-0.5 shrink-0">
           <button
             type="button"
             onClick={goToPrevPage}
@@ -1363,10 +1365,10 @@ export default function LpdfViewerPage() {
             title="Previous page (Left Arrow)"
             className="p-1 rounded-md text-[#4B455C] hover:bg-[#EDE9FE]/70 hover:text-[#6D28D9] disabled:opacity-35 disabled:pointer-events-none transition-colors"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
 
-          <div className="flex items-center gap-1 text-xs">
+          <div className="flex items-center gap-1 text-[11px] sm:text-xs">
             <input
               type="text"
               aria-label="Current page"
@@ -1379,9 +1381,9 @@ export default function LpdfViewerPage() {
                   e.currentTarget.blur()
                 }
               }}
-              className="w-9 h-6 rounded bg-white border border-gray-200 text-center text-xs font-semibold text-[#171329] focus:outline-none focus:border-[#7C3AED]"
+              className="w-7 sm:w-9 h-5 sm:h-6 rounded bg-white border border-gray-200 text-center text-[11px] sm:text-xs font-semibold text-[#171329] focus:outline-none focus:border-[#7C3AED]"
             />
-            <span className="text-[#77718A] pr-1">/ {totalPages}</span>
+            <span className="text-[#77718A] pr-0.5 sm:pr-1">/ {totalPages}</span>
           </div>
 
           <button
@@ -1391,12 +1393,12 @@ export default function LpdfViewerPage() {
             title="Next page (Right Arrow)"
             className="p-1 rounded-md text-[#4B455C] hover:bg-[#EDE9FE]/70 hover:text-[#6D28D9] disabled:opacity-35 disabled:pointer-events-none transition-colors"
           >
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
         </div>
 
         {/* Right group — Tools + View */}
-        <div className="flex items-center gap-1 overflow-x-auto">
+        <div className="flex items-center gap-0.5 sm:gap-1 overflow-x-auto">
           {/* Search Toggle */}
           <button
             type="button"
@@ -1408,24 +1410,24 @@ export default function LpdfViewerPage() {
               })
             }}
             title="Search document (Ctrl+F)"
-            className={`p-2 rounded-lg transition-all ${
+            className={`p-1.5 sm:p-2 rounded-lg transition-all shrink-0 ${
               searchOpen
-                ? 'bg-[#7C3AED] text-white shadow-[0_0_12px_rgba(124,58,237,0.45)]'
+                ? 'bg-[#7C3AED] text-white shadow-sm'
                 : 'text-[#4B455C] hover:bg-[#EDE9FE]/70 hover:text-[#6D28D9]'
             }`}
           >
-            <Search className="w-4 h-4" />
+            <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
 
-          {/* Zoom Controls */}
-          <div className="hidden sm:flex items-center gap-0.5 bg-gray-100 border border-gray-200 rounded-lg px-1 py-0.5">
+          {/* Zoom Controls (compact on mobile too) */}
+          <div className="flex items-center gap-0.5 bg-gray-100 border border-gray-200 rounded-lg px-0.5 sm:px-1 py-0.5 shrink-0">
             <button
               type="button"
-              onClick={() => zoomStep(-0.15)}
+              onClick={() => zoomStep(-0.1)}
               title="Zoom out"
               className="p-1 rounded text-[#4B455C] hover:bg-[#EDE9FE]/70 hover:text-[#6D28D9] transition-colors"
             >
-              <ZoomOut className="w-3.5 h-3.5" />
+              <ZoomOut className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
             </button>
 
             <select
@@ -1436,7 +1438,7 @@ export default function LpdfViewerPage() {
                 if (v === 'fit-width' || v === 'fit-page') setZoomOption(v)
                 else setZoomOption(parseFloat(v))
               }}
-              className="bg-transparent text-xs font-medium text-[#171329] px-1 py-0.5 focus:outline-none cursor-pointer"
+              className="bg-transparent text-[10px] sm:text-xs font-medium text-[#171329] px-0.5 sm:px-1 py-0.5 focus:outline-none cursor-pointer max-w-[54px] sm:max-w-none"
             >
               {typeof zoomOption === 'number' &&
                 !ZOOM_PRESETS.some((p) => p.value === zoomOption) && (
@@ -1457,11 +1459,11 @@ export default function LpdfViewerPage() {
 
             <button
               type="button"
-              onClick={() => zoomStep(0.15)}
+              onClick={() => zoomStep(0.1)}
               title="Zoom in"
               className="p-1 rounded text-[#4B455C] hover:bg-[#EDE9FE]/70 hover:text-[#6D28D9] transition-colors"
             >
-              <ZoomIn className="w-3.5 h-3.5" />
+              <ZoomIn className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
             </button>
           </div>
 
@@ -1495,21 +1497,21 @@ export default function LpdfViewerPage() {
             </button>
           </div>
 
-          <span className="w-px h-5 bg-white/10 mx-0.5 shrink-0" />
+          <span className="hidden sm:inline-block w-px h-5 bg-gray-200 mx-0.5 shrink-0" />
 
           {/* Pencil Tool + Color Picker */}
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
             <button
               type="button"
               onClick={() => setTool((t) => (t === 'pencil' ? 'none' : 'pencil'))}
               title="Pencil tool"
-              className={`p-2 rounded-lg transition-all ${
+              className={`p-1.5 sm:p-2 rounded-lg transition-all ${
                 tool === 'pencil'
-                  ? 'bg-[#7C3AED] text-white shadow-[0_0_12px_rgba(124,58,237,0.5)]'
+                  ? 'bg-[#7C3AED] text-white shadow-sm'
                   : 'text-[#4B455C] hover:bg-[#EDE9FE]/70 hover:text-[#6D28D9]'
               }`}
             >
-              <Pencil className="w-4 h-4" />
+              <Pencil className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </button>
 
             {tool === 'pencil' && (
@@ -1521,8 +1523,8 @@ export default function LpdfViewerPage() {
                     title={c.label}
                     onClick={() => setPencilColor(c.value)}
                     style={{ backgroundColor: c.value }}
-                    className={`w-3.5 h-3.5 rounded-full transition-transform ${
-                      pencilColor === c.value ? 'ring-2 ring-white scale-110' : 'opacity-75 hover:opacity-100'
+                    className={`w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full transition-transform ${
+                      pencilColor === c.value ? 'ring-2 ring-[#6D28D9] scale-110' : 'opacity-75 hover:opacity-100'
                     }`}
                   />
                 ))}
@@ -1535,13 +1537,13 @@ export default function LpdfViewerPage() {
             type="button"
             onClick={() => setTool((t) => (t === 'highlight' ? 'none' : 'highlight'))}
             title="Highlighter tool"
-            className={`p-2 rounded-lg transition-all ${
+            className={`p-1.5 sm:p-2 rounded-lg transition-all shrink-0 ${
               tool === 'highlight'
-                ? 'bg-[#7C3AED] text-white shadow-[0_0_12px_rgba(124,58,237,0.5)]'
+                ? 'bg-[#7C3AED] text-white shadow-sm'
                 : 'text-[#4B455C] hover:bg-[#EDE9FE]/70 hover:text-[#6D28D9]'
             }`}
           >
-            <Highlighter className="w-4 h-4" />
+            <Highlighter className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
 
           {/* Eraser Tool */}
@@ -1549,13 +1551,13 @@ export default function LpdfViewerPage() {
             type="button"
             onClick={() => setTool((t) => (t === 'eraser' ? 'none' : 'eraser'))}
             title="Eraser tool"
-            className={`p-2 rounded-lg transition-all ${
+            className={`p-1.5 sm:p-2 rounded-lg transition-all shrink-0 ${
               tool === 'eraser'
-                ? 'bg-[#7C3AED] text-white shadow-[0_0_12px_rgba(124,58,237,0.5)]'
+                ? 'bg-[#7C3AED] text-white shadow-sm'
                 : 'text-[#4B455C] hover:bg-[#EDE9FE]/70 hover:text-[#6D28D9]'
             }`}
           >
-            <Eraser className="w-4 h-4" />
+            <Eraser className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
 
           {/* Annotations Panel Toggle */}
@@ -1563,15 +1565,15 @@ export default function LpdfViewerPage() {
             type="button"
             onClick={() => setAnnotationsOpen((o) => !o)}
             title="Toggle annotations panel"
-            className={`relative p-2 rounded-lg transition-all ${
+            className={`relative p-1.5 sm:p-2 rounded-lg transition-all shrink-0 ${
               annotationsOpen
-                ? 'bg-[#7C3AED] text-white shadow-[0_0_12px_rgba(124,58,237,0.5)]'
+                ? 'bg-[#7C3AED] text-white shadow-sm'
                 : 'text-[#4B455C] hover:bg-[#EDE9FE]/70 hover:text-[#6D28D9]'
             }`}
           >
-            <Bookmark className="w-4 h-4" />
+            <Bookmark className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             {annotations.length > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#A855F7] text-[9px] font-bold flex items-center justify-center text-white">
+              <span className="absolute -top-0.5 -right-0.5 min-w-[14px] h-3.5 px-1 rounded-full bg-[#A855F7] text-[9px] font-bold flex items-center justify-center text-white">
                 {annotations.length}
               </span>
             )}
@@ -1639,10 +1641,15 @@ export default function LpdfViewerPage() {
       )}
 
       {/* ── Main 3-Pane Workspace ── */}
-      <div className="flex-1 min-h-0 flex overflow-hidden">
-        {/* Left Thumbnail Sidebar (~200px) */}
+      <div className="flex-1 min-h-0 flex overflow-hidden relative">
+        {/* Left Thumbnail Sidebar (overlay drawer on mobile, static 200px on md+) */}
         {sidebarOpen && (
-          <aside className="w-[200px] shrink-0 bg-[#F8F7FC] border-r border-gray-200 overflow-y-auto p-3 space-y-3">
+          <>
+            <div
+              className="md:hidden fixed inset-0 top-11 bg-black/25 z-30"
+              onClick={() => setSidebarOpen(false)}
+            />
+            <aside className="fixed md:static inset-y-11 left-0 z-40 w-[200px] shrink-0 bg-[#F8F7FC] border-r border-gray-200 overflow-y-auto p-3 space-y-3 shadow-xl md:shadow-none">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-[#77718A] px-1">
               Thumbnails ({totalPages})
             </div>
@@ -1672,12 +1679,13 @@ export default function LpdfViewerPage() {
               </div>
             )}
           </aside>
+          </>
         )}
 
-        {/* Center Scrollable PDF Canvas (#525659) */}
+        {/* Center Scrollable PDF Canvas */}
         <main
           ref={canvasContainerRef}
-          className="flex-1 min-w-0 overflow-auto bg-[#F3F2F8] p-6 flex justify-center items-start"
+          className="flex-1 min-w-0 overflow-auto bg-[#F3F2F8] p-2.5 sm:p-6 flex justify-center items-start"
         >
           {pdfDoc ? (
             <div

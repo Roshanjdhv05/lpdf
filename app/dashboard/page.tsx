@@ -19,12 +19,7 @@ export default async function DashboardPage() {
   return (
     <div style={{ minHeight: '100vh', background: '#FAF9FF' }}>
       {/* Top search bar */}
-      <div style={{
-        background: '#fff',
-        borderBottom: '1px solid #e8edf5',
-        padding: '12px 32px',
-        display: 'flex', alignItems: 'center', gap: 16,
-      }}>
+      <div className="bg-white border-b border-[#e8edf5] px-4 md:px-8 py-3 flex items-center gap-3 md:gap-4">
         <div style={{
           flex: 1, display: 'flex', alignItems: 'center', gap: 10,
           background: '#f5f7fb', borderRadius: 50, padding: '10px 20px',
@@ -58,16 +53,15 @@ export default async function DashboardPage() {
         </div>
       </div>
 
-      <div style={{ padding: '0 32px 40px' }}>
+      <div className="px-4 md:px-8 pb-10">
         {/* Hero banner */}
-        <div style={{
-          background: 'linear-gradient(120deg, #dce8ff 0%, #eaf1ff 50%, #d6e8ff 100%)',
-          borderRadius: 20, padding: '32px 36px',
-          margin: '28px 0 32px',
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          position: 'relative', overflow: 'hidden',
-          minHeight: 160,
-        }}>
+        <div
+          className="rounded-2xl p-5 sm:p-8 my-5 md:my-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden"
+          style={{
+            background: 'linear-gradient(120deg, #ede9fe 0%, #f5f3ff 50%, #e0e7ff 100%)',
+            minHeight: 160,
+          }}
+        >
           {/* Wave background decorative */}
           <div style={{
             position: 'absolute', bottom: 0, left: 0, right: 0, height: '100%',
@@ -80,7 +74,7 @@ export default async function DashboardPage() {
               Welcome to <span style={{ color: '#6D28D9' }}>LivePDF</span>
             </h1>
             <p style={{ fontSize: 14, color: '#5f6b7a', marginBottom: 20 }}>Your smart PDF companion</p>
-            <div style={{ display: 'flex', gap: 12 }}>
+            <div className="flex flex-wrap gap-2.5 sm:gap-3">
               <Link href="/dashboard/new" style={{
                 display: 'flex', alignItems: 'center', gap: 8,
                 background: '#6D28D9', color: '#fff',
@@ -130,7 +124,7 @@ export default async function DashboardPage() {
           </div>
 
           {/* 3D doc icon illustration */}
-          <div style={{ position: 'relative', flexShrink: 0 }}>
+          <div className="hidden md:block relative shrink-0">
             <div style={{
               width: 140, height: 140,
               background: 'linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%)',
@@ -153,7 +147,7 @@ export default async function DashboardPage() {
         </div>
 
         {/* Documents section header */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <div style={{
               width: 32, height: 32, borderRadius: 8,

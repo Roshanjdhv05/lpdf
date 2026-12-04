@@ -45,6 +45,7 @@ export default function StatusBar({ editor, zoom, onZoomChange }: Props) {
       height: 24, background: '#2b579a', color: 'rgba(255,255,255,0.85)',
       display: 'flex', alignItems: 'center', padding: '0 12px',
       fontSize: 11, flexShrink: 0, gap: 0, userSelect: 'none',
+      overflowX: 'auto',
       borderTop: '1px solid #1a3f7a',
     }}>
       {/* Left: doc info */}

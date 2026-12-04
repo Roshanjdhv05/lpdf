@@ -51,6 +51,7 @@ export default function EditorTopBar({ onSave, onDownload, onFindReplace, onTogg
       padding: '0 8px 0 12px',
       gap: 0,
       flexShrink: 0,
+      overflowX: 'auto',
       userSelect: 'none',
       fontFamily: "'Segoe UI', system-ui, sans-serif",
     }}>

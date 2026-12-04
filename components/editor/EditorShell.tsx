@@ -33,6 +33,14 @@ export default function EditorShell({ doc }: EditorShellProps) {
   const [editor, setEditor] = useState<Editor | null>(null)
   const [activeTab, setActiveTab] = useState('Home')
   const [zoom, setZoom] = useState(100)
+
+  // Auto-fit A4 page width on mobile phones
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      const fitZoom = Math.max(40, Math.floor(((window.innerWidth - 24) / 794) * 100))
+      setZoom(fitZoom)
+    }
+  }, [])
   const [activeSidePanel, setActiveSidePanel] = useState<string | null>(null)
   const [showFindReplace, setShowFindReplace] = useState(false)
   const [headerText, setHeaderText] = useState('')
@@ -193,12 +201,15 @@ export default function EditorShell({ doc }: EditorShellProps) {
 
       {/* Main workspace */}
       <div style={{ flex: 1, display: 'flex', overflow: 'hidden', position: 'relative' }}>
-        {/* Left vertical ruler */}
-        <div style={{
-          width: 20, flexShrink: 0,
-          background: '#f0f0f0', borderRight: '1px solid #c0c0c0',
-          position: 'relative', overflow: 'hidden',
-        }}>
+        {/* Left vertical ruler (desktop/tablet) */}
+        <div
+          className="hidden md:block"
+          style={{
+            width: 20, flexShrink: 0,
+            background: '#f0f0f0', borderRight: '1px solid #c0c0c0',
+            position: 'relative', overflow: 'hidden',
+          }}
+        >
           <VerticalRuler zoom={zoom} />
         </div>
 

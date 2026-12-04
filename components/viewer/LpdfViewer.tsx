@@ -32,6 +32,12 @@ export default function LpdfViewer({ doc: initialDoc, isLocal = false }: Props) 
   const menuRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      setZoom(Math.max(40, Math.floor(((window.innerWidth - 24) / 794) * 100)))
+    }
+  }, [])
+
+  useEffect(() => {
     if (isPdfContent) return
     let cancelled = false
     paginateLpdfHtml(doc.content || '<p style="color:#9ca3af;font-style:italic">No content yet.</p>')

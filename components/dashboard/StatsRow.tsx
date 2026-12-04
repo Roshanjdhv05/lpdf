@@ -6,7 +6,7 @@ interface StatsRowProps {
 
 export default function StatsRow({ docs, views, downloads }: StatsRowProps) {
   return (
-    <div className="grid grid-cols-3 gap-4 mb-6">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
       {[
         { label: 'Documents', value: docs, icon: '📄' },
         { label: 'Total Views', value: views, icon: '👁' },
