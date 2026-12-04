@@ -405,7 +405,7 @@ function PdfPageCanvas({
       style={{
         width: pageSize.width,
         height: pageSize.height,
-        boxShadow: '0 4px 24px rgba(0, 0, 0, 0.5)',
+        boxShadow: '0 6px 28px rgba(23, 19, 41, 0.10)',
       }}
     >
       <canvas ref={pdfCanvasRef} className="block" />
@@ -626,7 +626,7 @@ function HtmlPageCard({
       style={{
         width: cssW,
         height: cssH,
-        boxShadow: '0 4px 24px rgba(0, 0, 0, 0.5)',
+        boxShadow: '0 6px 28px rgba(23, 19, 41, 0.10)',
       }}
     >
       <div
@@ -1157,104 +1157,141 @@ export default function LpdfViewerPage() {
   if (!pdfDoc && htmlPages.length === 0) {
     return (
       <div className="min-h-screen w-full bg-[#FAF9FF] text-[#171329] flex flex-col relative overflow-hidden">
-        {/* Subtle violet ambient glow */}
+        {/* Soft lavender radial wash */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_20%,rgba(124,58,237,0.22),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_15%,rgba(139,92,246,0.16),rgba(237,233,254,0.45)_45%,transparent_75%)]"
         />
 
-        {/* Minimal Header */}
-        <header className="relative z-10 h-14 px-5 flex items-center justify-between border-b border-gray-200 bg-white/95 backdrop-blur-md">
+        {/* Editorial Top Header */}
+        <header className="relative z-10 h-16 px-5 sm:px-8 flex items-center justify-between border-b border-[#6D28D9]/10 bg-white/85 backdrop-blur-md">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <LivePdfBrandMark size={30} />
-            <span className="font-bold text-base tracking-tight text-[#171329]">LivePDF</span>
+            <LivePdfBrandMark size={32} />
+            <span className="font-bold text-lg tracking-tight text-[#171329] group-hover:text-[#6D28D9] transition-colors">
+              LivePDF
+            </span>
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4B455C] hover:text-[#171329] px-3 py-1.5 rounded-lg hover:bg-[#EDE9FE]/50 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#4B455C] hover:text-[#6D28D9] px-3.5 py-2 rounded-xl hover:bg-[#EDE9FE]/50 transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Workspace</span>
             </Link>
+            <Link
+              href="/dashboard/new"
+              className="hidden sm:inline-flex items-center px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-[#6D28D9] hover:bg-[#4C1D95] shadow-sm shadow-[#6D28D9]/25 transition-all"
+            >
+              New Document
+            </Link>
           </div>
         </header>
 
-        {/* Centered Drop Zone */}
-        <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-12">
-          <div className="flex flex-col items-center text-center mb-8">
-            <LivePdfBrandMark size={54} />
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mt-4 mb-2">
-              LPDF Viewer
-            </h1>
-            <p className="text-sm sm:text-base text-[#77718A] max-w-md">
-              Inspect, search, and annotate PDF and <code className="px-1.5 py-0.5 rounded bg-[#7C3AED]/20 text-[#C4B5FD]">.lpdf</code> documents directly in your browser.
-            </p>
-          </div>
-
-          <div
-            onDragOver={(e) => {
-              e.preventDefault()
-              setIsDragging(true)
-            }}
-            onDragLeave={() => setIsDragging(false)}
-            onDrop={(e) => {
-              e.preventDefault()
-              setIsDragging(false)
-              const f = e.dataTransfer.files[0]
-              if (f) loadFile(f)
-            }}
-            onClick={() => fileInputRef.current?.click()}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') fileInputRef.current?.click()
-            }}
-            className={`w-full max-w-lg rounded-2xl border-2 border-dashed p-12 text-center cursor-pointer transition-all ${
-              isDragging
-                ? 'border-[#7C3AED] bg-[#7C3AED]/15 shadow-[0_0_32px_rgba(124,58,237,0.35)] scale-[1.01]'
-                : 'border-[#6D28D9]/25 bg-[#151026]/80 hover:border-[#7C3AED]/70 hover:bg-[#F3F1FA]'
-            }`}
-          >
-            <div className="w-14 h-14 rounded-2xl bg-[#7C3AED]/20 border border-[#7C3AED]/40 text-[#C4B5FD] flex items-center justify-center mx-auto mb-4">
-              <Upload className="w-6 h-6" />
+        {/* Centered Editorial Drop Card */}
+        <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-10">
+          <div className="w-full max-w-xl bg-white rounded-3xl border border-[#6D28D9]/12 shadow-xl shadow-[#4C1D95]/8 p-7 sm:p-10">
+            <div className="flex flex-col items-center text-center mb-7">
+              <LivePdfBrandMark size={56} />
+              <span className="mt-4 inline-flex items-center px-3 py-1 rounded-full bg-[#EDE9FE] text-[#4C1D95] text-[11px] font-semibold tracking-wide">
+                Document Reader
+              </span>
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#171329] mt-3 mb-2">
+                LPDF Viewer
+              </h1>
+              <p className="text-sm text-[#77718A] max-w-md leading-relaxed">
+                Open, search, and annotate{' '}
+                <code className="px-1.5 py-0.5 rounded bg-[#EDE9FE] text-[#4C1D95] font-semibold text-xs">
+                  .pdf
+                </code>{' '}
+                and{' '}
+                <code className="px-1.5 py-0.5 rounded bg-[#EDE9FE] text-[#4C1D95] font-semibold text-xs">
+                  .lpdf
+                </code>{' '}
+                files directly in your browser.
+              </p>
             </div>
 
-            {isLoading ? (
-              <p className="text-base font-semibold text-[#C4B5FD]">Loading document…</p>
-            ) : (
-              <>
-                <p className="text-base sm:text-lg font-semibold text-[#171329] mb-1.5">
-                  Drop your PDF or .lpdf file here
-                </p>
-                <p className="text-sm text-[#A78BFA] font-medium underline underline-offset-4">
-                  or click to browse
-                </p>
-                <p className="text-xs text-slate-500 mt-4">
-                  Accepted formats: .pdf, .lpdf
-                </p>
-              </>
+            <div
+              onDragOver={(e) => {
+                e.preventDefault()
+                setIsDragging(true)
+              }}
+              onDragLeave={() => setIsDragging(false)}
+              onDrop={(e) => {
+                e.preventDefault()
+                setIsDragging(false)
+                const f = e.dataTransfer.files[0]
+                if (f) loadFile(f)
+              }}
+              onClick={() => fileInputRef.current?.click()}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') fileInputRef.current?.click()
+              }}
+              className={`w-full rounded-2xl border-2 border-dashed p-10 text-center cursor-pointer transition-all ${
+                isDragging
+                  ? 'border-[#6D28D9] bg-[#EDE9FE]/55 shadow-inner scale-[1.01]'
+                  : 'border-[#6D28D9]/25 bg-[#FAF9FF] hover:border-[#6D28D9]/60 hover:bg-[#EDE9FE]/30'
+              }`}
+            >
+              <div className="w-14 h-14 rounded-2xl bg-[#EDE9FE] border border-[#6D28D9]/20 text-[#6D28D9] flex items-center justify-center mx-auto mb-4 shadow-sm">
+                <Upload className="w-6 h-6" />
+              </div>
+
+              {isLoading ? (
+                <p className="text-base font-semibold text-[#6D28D9]">Loading document…</p>
+              ) : (
+                <>
+                  <p className="text-base font-semibold text-[#171329] mb-1.5">
+                    Drop your PDF or .lpdf file here
+                  </p>
+                  <p className="text-xs text-[#77718A] mb-5">
+                    Supports multi-page documents with instant rendering
+                  </p>
+                  <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#6D28D9] hover:bg-[#4C1D95] text-white text-xs font-semibold shadow-sm shadow-[#6D28D9]/25 transition-colors">
+                    <FolderOpen className="w-3.5 h-3.5" />
+                    Browse Files
+                  </span>
+                </>
+              )}
+
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".pdf,.lpdf"
+                className="hidden"
+                onChange={(e) => {
+                  const f = e.target.files?.[0]
+                  if (f) loadFile(f)
+                  e.target.value = ''
+                }}
+              />
+            </div>
+
+            {error && (
+              <div className="mt-4 px-4 py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm text-center">
+                {error}
+              </div>
             )}
 
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept=".pdf,.lpdf"
-              className="hidden"
-              onChange={(e) => {
-                const f = e.target.files?.[0]
-                if (f) loadFile(f)
-                e.target.value = ''
-              }}
-            />
-          </div>
-
-          {error && (
-            <div className="mt-5 px-4 py-2.5 rounded-xl bg-red-500/15 border border-red-400/30 text-red-200 text-sm">
-              {error}
+            <div className="mt-6 pt-5 border-t border-[#6D28D9]/10 grid grid-cols-3 gap-2 text-center">
+              {[
+                'Multi-page .lpdf & .pdf',
+                'Ctrl+F Text Search',
+                'Pencil & Highlighter',
+              ].map((cap) => (
+                <div
+                  key={cap}
+                  className="text-[11px] font-medium text-[#77718A] bg-[#FAF9FF] border border-[#6D28D9]/10 rounded-lg py-2 px-2"
+                >
+                  {cap}
+                </div>
+              ))}
             </div>
-          )}
+          </div>
         </main>
       </div>
     )
@@ -1265,17 +1302,17 @@ export default function LpdfViewerPage() {
      ───────────────────────────────────────────────────────────── */
   return (
     <div className="h-screen w-screen overflow-hidden flex flex-col bg-[#FAF9FF] text-[#171329] select-none">
-      {/* ── Fixed Top Toolbar (~48px) ── */}
-      <header className="h-12 shrink-0 px-2.5 sm:px-4 flex items-center justify-between gap-2 bg-white/95 backdrop-blur-md border-b border-gray-200 z-30">
+      {/* ── Fixed Top Toolbar (56px) ── */}
+      <header className="h-14 shrink-0 px-3 sm:px-5 flex items-center justify-between gap-2 bg-white/95 backdrop-blur-md border-b border-[#6D28D9]/10 shadow-xs z-30">
         {/* Left group */}
-        <div className="flex items-center gap-2 min-w-0">
+        <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
             onClick={() => setSidebarOpen((s) => !s)}
             title="Toggle page thumbnails"
-            className={`p-2 rounded-lg transition-all ${
+            className={`p-2 rounded-xl transition-all ${
               sidebarOpen
-                ? 'bg-[#7C3AED] text-white shadow-[0_0_12px_rgba(124,58,237,0.45)]'
+                ? 'bg-[#6D28D9] text-white shadow-sm shadow-[#6D28D9]/25'
                 : 'text-[#4B455C] hover:bg-[#EDE9FE]/70 hover:text-[#6D28D9]'
             }`}
           >
@@ -1283,18 +1320,23 @@ export default function LpdfViewerPage() {
           </button>
 
           <Link href="/" title="LivePDF Home" className="hidden sm:flex items-center">
-            <LivePdfBrandMark size={26} />
+            <LivePdfBrandMark size={28} />
           </Link>
 
-          <span className="text-xs sm:text-sm font-medium text-[#171329] truncate max-w-[120px] sm:max-w-[200px]">
-            {fileName}
-          </span>
+          <div className="flex items-center gap-2 min-w-0 bg-[#FAF9FF] border border-[#6D28D9]/10 rounded-xl px-2.5 py-1">
+            <span className="text-xs sm:text-sm font-semibold text-[#171329] truncate max-w-[110px] sm:max-w-[210px]">
+              {fileName}
+            </span>
+            <span className="hidden sm:inline-flex px-1.5 py-0.5 rounded-md bg-[#EDE9FE] text-[#4C1D95] text-[10px] font-bold uppercase">
+              {fileMode === 'lpdf' ? '.LPDF' : 'PDF'}
+            </span>
+          </div>
 
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
             title="Open another file"
-            className="hidden md:inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium text-[#4B455C] hover:text-[#171329] hover:bg-white/10 transition-colors"
+            className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium text-[#4B455C] hover:text-[#6D28D9] hover:bg-[#EDE9FE]/60 transition-colors"
           >
             <FolderOpen className="w-3.5 h-3.5" />
             <span>Open</span>
@@ -1635,7 +1677,7 @@ export default function LpdfViewerPage() {
         {/* Center Scrollable PDF Canvas (#525659) */}
         <main
           ref={canvasContainerRef}
-          className="flex-1 min-w-0 overflow-auto bg-[#E5E7EB] p-6 flex justify-center items-start"
+          className="flex-1 min-w-0 overflow-auto bg-[#F3F2F8] p-6 flex justify-center items-start"
         >
           {pdfDoc ? (
             <div
@@ -1682,7 +1724,7 @@ export default function LpdfViewerPage() {
                     style={{
                       width: cssW,
                       height: cssH,
-                      boxShadow: '0 4px 24px rgba(0, 0, 0, 0.5)',
+                      boxShadow: '0 6px 28px rgba(23, 19, 41, 0.10)',
                     }}
                   >
                     <div
