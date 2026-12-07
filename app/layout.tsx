@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { Toaster } from 'react-hot-toast'
+import PwaInstallBanner from '@/components/PwaInstallBanner'
 
 export const metadata: Metadata = {
   title: 'LivePDF — Live Documents That Always Stay Updated',
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
+        <PwaInstallBanner />
         <Toaster
           position="bottom-right"
           toastOptions={{

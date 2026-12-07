@@ -2,7 +2,7 @@
   "name": "LivePDF",
   "short_name": "LivePDF",
   "description": "Live documents that always stay updated",
-  "start_url": "/dashboard",
+  "start_url": "/lpdf-viewer",
   "display": "standalone",
   "background_color": "#FAF9FF",
   "theme_color": "#6D28D9",
